@@ -1,6 +1,7 @@
 /**
- * Produit bento-consultation.html : toute la maquette dans un seul fichier, à ouvrir d'un
- * double-clic (file://), sans serveur ni installation.
+ * Produit index.html, à la racine du dépôt : toute la maquette dans un seul fichier, à ouvrir
+ * d'un double-clic (file://) ou servie telle quelle par GitHub Pages « depuis la branche ».
+ * bento-consultation.html, l'ancien nom, redirige vers index.html.
  *
  * Un fichier ouvert en file:// ne peut charger ni le worker MapLibre ni les QPV posés à côté
  * de lui : on les embarque dans la page, et le worker est servi depuis un blob.
@@ -18,8 +19,8 @@ execSync(`npx vite build --base ./ --outDir ${tmp} --emptyOutDir`, { stdio: 'inh
 const assets = join(tmp, 'assets');
 const fichiers = readdirSync(assets);
 const lire = (motif) => readFileSync(join(assets, fichiers.find((f) => motif.test(f))), 'utf8');
-const css = lire(/^index-.*\.css$/);
-const js = lire(/^index-.*\.js$/);
+const css = lire(/\.css$/);
+const js = lire(/^(?!maplibre-gl-worker).*\.js$/);
 const worker = lire(/^maplibre-gl-worker.*\.js$/);
 const qpv = readFileSync(join(tmp, 'referentiels', 'qpv.geojson'), 'utf8');
 
@@ -41,6 +42,12 @@ const html = readFileSync(join(tmp, 'index.html'), 'utf8')
 </head>`)
   .replace('</body>', () => `<script type="module">\n${sur(js)}\n</script>\n</body>`);
 
-writeFileSync('bento-consultation.html', html);
+writeFileSync('index.html', html);
+writeFileSync('bento-consultation.html', `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Bento – consulter les données</title>
+<meta http-equiv="refresh" content="0; url=index.html">
+<script>location.replace('index.html' + location.hash);</script>
+</head><body><p><a href="index.html">Ouvrir Bento – consulter les données</a></p></body></html>
+`);
 rmSync(tmp, { recursive: true, force: true });
-console.log(`✓ bento-consultation.html (${(html.length / 1024 / 1024).toFixed(1)} Mo)`);
+console.log(`✓ index.html (${(html.length / 1024 / 1024).toFixed(1)} Mo)`);

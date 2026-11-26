@@ -14,17 +14,16 @@ regarder la carte, les statistiques ou les deux.
 
 ## Lancer
 
-En ligne (GitHub Pages, publié à chaque push) : https://tramotheac.github.io/appli_centrale/ — et la
-version en un seul fichier : https://tramotheac.github.io/appli_centrale/bento-consultation.html.
-GitHub n'exécute pas une page HTML ouverte depuis le dépôt : il en affiche le code.
+**En ligne** : https://tramotheac.github.io/appli_centrale/ (GitHub Pages « depuis la branche »,
+qui sert la racine du dépôt telle quelle).
 
-Le plus simple : **double-cliquer sur `bento-consultation.html`** (à la racine du dépôt). Toute la
-maquette tient dans ce seul fichier ; il suffit d'un navigateur récent et d'un accès à Internet
-pour les fonds IGN et les contours communaux.
+**Sur le poste** : double-cliquer sur `index.html`, à la racine du dépôt. Toute la maquette tient
+dans ce seul fichier ; il suffit d'un navigateur récent et d'un accès à Internet pour les fonds
+IGN et les contours communaux. L'ancien nom, `bento-consultation.html`, y redirige.
 
-Sur un poste sans Node.js : ouvrir le dossier dans VS Code avec l'extension **Live Server**,
-puis clic droit sur `app-statique/index.html` → **Open with Live Server** (version construite,
-chemins relatifs, comme OùKilEst).
+> `index.html` est **généré** (`npm run build:html`) : ne pas le modifier à la main. Le point
+> d'entrée du code est `source.html`. Ouvert depuis la page du dépôt sur github.com, un fichier
+> HTML s'affiche en code : il faut passer par l'adresse github.io.
 
 Avec Node.js 20 ou plus :
 
@@ -38,10 +37,9 @@ npm run dev
 
 | Commande | Rôle |
 |---|---|
-| `npm run dev` | Serveur de développement (http://localhost:5173) |
+| `npm run dev` | Serveur de développement (http://localhost:5173/source.html) |
 | `npm run build` | Contrôle de types et build de production (`dist/`) |
-| `npm run build:html` | Régénère `bento-consultation.html`, la maquette en un seul fichier (ouvrable en `file://`) |
-| `npm run build:statique` | Régénère `app-statique/` (chemins relatifs, ouvrable avec Live Server) |
+| `npm run build:html` | Régénère `index.html`, la maquette en un seul fichier (à relancer avant chaque push pour mettre à jour le site en ligne) |
 | `npm test` | Tests unitaires (Vitest) |
 | `npm run charte:sync` | Recopie la charte depuis un clone local (`CHARTE=../charte-visuelle`) |
 | `npm run referentiels:qpv` | Reprend les QPV d'OùKilEst et les reprojette en WGS84 (`OUKILEST=../sig`) |

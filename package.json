@@ -7,7 +7,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:statique": "tsc -b && vite build --base ./ --outDir app-statique --emptyOutDir",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
