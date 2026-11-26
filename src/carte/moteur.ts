@@ -19,8 +19,14 @@ import { reducedMotion } from '../ui/mouvement';
 import { applyBasemap, refreshUni } from './oukilest/basemap';
 import { emprise, empriseGeom, fmtDistance, longueur, pointFeature, type LngLat } from './geometrie';
 
+/**
+ * Version « fichier unique » (npm run build:html) : le worker et les QPV sont embarqués dans
+ * la page et exposés ici, car un fichier ouvert en file:// ne peut rien charger à côté de lui.
+ */
+const embarque = (globalThis as { __BENTO_EMBARQUE__?: { worker?: string; qpv?: FeatureCollection } }).__BENTO_EMBARQUE__;
+
 // Worker MapLibre empaqueté explicitement (compatible dev + build), comme dans OùKilEst.
-maplibregl.setWorkerUrl(maplibreWorkerUrl);
+maplibregl.setWorkerUrl(embarque?.worker ?? maplibreWorkerUrl);
 
 const VIDE: FeatureCollection = { type: 'FeatureCollection', features: [] };
 const INTERACTIVES = ['chantiers', 'operations', 'residences', 'centres', 'communes-fond'];
@@ -91,7 +97,7 @@ export class MoteurCarte {
     m.addLayer({ id: 'communes-agences', type: 'fill', source: 'communes', layout: { visibility: 'none' }, paint: {} });
     m.addLayer({ id: 'communes-contour', type: 'line', source: 'communes', paint: {} });
 
-    m.addSource('qpv', { type: 'geojson', data: referentielsExternes.qpv.url });
+    m.addSource('qpv', { type: 'geojson', data: embarque?.qpv ?? referentielsExternes.qpv.url });
     m.addLayer({ id: 'qpv-fond', type: 'fill', source: 'qpv', layout: { visibility: 'none' }, paint: {} });
     m.addLayer({ id: 'qpv-contour', type: 'line', source: 'qpv', layout: { visibility: 'none' }, paint: { 'line-dasharray': [2, 1.5], 'line-width': 1.4 } });
 

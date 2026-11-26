@@ -14,6 +14,10 @@ regarder la carte, les statistiques ou les deux.
 
 ## Lancer
 
+Le plus simple : **double-cliquer sur `bento-consultation.html`** (à la racine du dépôt). Toute la
+maquette tient dans ce seul fichier ; il suffit d'un navigateur récent et d'un accès à Internet
+pour les fonds IGN et les contours communaux.
+
 Sur un poste sans Node.js : ouvrir le dossier dans VS Code avec l'extension **Live Server**,
 puis clic droit sur `app-statique/index.html` → **Open with Live Server** (version construite,
 chemins relatifs, comme OùKilEst).
@@ -32,6 +36,7 @@ npm run dev
 |---|---|
 | `npm run dev` | Serveur de développement (http://localhost:5173) |
 | `npm run build` | Contrôle de types et build de production (`dist/`) |
+| `npm run build:html` | Régénère `bento-consultation.html`, la maquette en un seul fichier (ouvrable en `file://`) |
 | `npm run build:statique` | Régénère `app-statique/` (chemins relatifs, ouvrable avec Live Server) |
 | `npm test` | Tests unitaires (Vitest) |
 | `npm run charte:sync` | Recopie la charte depuis un clone local (`CHARTE=../charte-visuelle`) |

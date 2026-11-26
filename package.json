@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "charte:sync": "node scripts/sync-charte.mjs",
-    "referentiels:qpv": "node scripts/qpv-wgs84.mjs"
+    "referentiels:qpv": "node scripts/qpv-wgs84.mjs",
+    "build:html": "tsc -b && node scripts/html-unique.mjs"
   },
   "dependencies": {
     "animejs": "^4.5.0",
