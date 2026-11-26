@@ -14,6 +14,10 @@ regarder la carte, les statistiques ou les deux.
 
 ## Lancer
 
+En ligne (GitHub Pages, publié à chaque push) : https://tramotheac.github.io/appli_centrale/ — et la
+version en un seul fichier : https://tramotheac.github.io/appli_centrale/bento-consultation.html.
+GitHub n'exécute pas une page HTML ouverte depuis le dépôt : il en affiche le code.
+
 Le plus simple : **double-cliquer sur `bento-consultation.html`** (à la racine du dépôt). Toute la
 maquette tient dans ce seul fichier ; il suffit d'un navigateur récent et d'un accès à Internet
 pour les fonds IGN et les contours communaux.

@@ -5,3 +5,5 @@ dist
 .env
 .env.local
 tsconfig.tsbuildinfo
+.verif-pages
+.html-unique
