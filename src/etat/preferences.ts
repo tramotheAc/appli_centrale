@@ -21,3 +21,22 @@ export function ecrirePreferences(p: Partial<Record<SujetId, number>>) {
     /* navigation privée ou stockage bloqué : la préférence vaut pour la session */
   }
 }
+
+const CLE_VUE = 'bento-consultation-derniere-vue';
+
+/** Dernière vue consultée (son lien), pour « Reprendre » sur la page d'accueil. */
+export function lireDerniereVue(): string | null {
+  try {
+    return localStorage.getItem(CLE_VUE);
+  } catch {
+    return null;
+  }
+}
+
+export function ecrireDerniereVue(hash: string) {
+  try {
+    localStorage.setItem(CLE_VUE, hash);
+  } catch {
+    /* stockage indisponible : pas de « Reprendre » */
+  }
+}

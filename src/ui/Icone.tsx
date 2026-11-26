@@ -23,6 +23,17 @@ const P: Record<string, string> = {
   externe: 'M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6',
   poignee: 'M9 6l-6 6 6 6M15 6l6 6-6 6',
   clavier: 'M3 6h18v12H3z M7 10h.01M11 10h.01M15 10h.01M7 14h10',
+  maison: 'M3 11l9-7 9 7 M5 9.5V20h14V9.5 M10 20v-5h4v5',
+  univers: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',
+  'f-gestion': 'M3 11l9-7 9 7 M5 9.5V20h14V9.5 M10 20v-5h4v5',
+  'f-patrimoine': 'M4 21V8l8-5 8 5v13 M9 21v-4h6v4 M8.5 10.5h.01 M12 10.5h.01 M15.5 10.5h.01 M8.5 14h.01 M12 14h.01 M15.5 14h.01 M2 21h20',
+  'f-pilotage': 'M3 15a9 9 0 0118 0 M12 15l4.5-4.5 M12 15h.01 M5.5 15h1 M17.5 15h1 M12 7.5v1',
+  's-vacance': 'M6 21V4h9v17 M15 7h3v14 M3 21h18 M12 12.5v.5',
+  's-impayes': 'M12 3a9 9 0 100 18 9 9 0 000-18z M15 8.8a3.6 3.6 0 100 6.4 M7.5 11h6 M7.5 13.5h6',
+  's-dpe': 'M4 5h5 M4 9.5h8 M4 14h11 M4 18.5h14 M18 5l2 2-2 2',
+  's-invest': 'M3 17l6-6 4 4 8-8 M15 7h6v6',
+  's-demande': 'M9 11a4 4 0 100-8 4 4 0 000 8z M2 21a7 7 0 0114 0 M16 3.5a4 4 0 010 7.5 M22 21a7 7 0 00-4-6.3',
+  's-budget': 'M12 3v9h9 M12 3a9 9 0 109 9',
 };
 
 export function Icone({ nom, taille = 16, plein = false }: { nom: keyof typeof P | string; taille?: number; plein?: boolean }) {

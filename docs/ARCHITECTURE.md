@@ -9,7 +9,8 @@ les statistiques ou les deux.
 
 | Principe | Où dans le code |
 |---|---|
-| Un seul écran, sans étapes, densité intermédiaire | `src/App.tsx` |
+| Accueil par univers métier, regroupés par famille ; volet « Univers » pour changer | `ui/Accueil.tsx`, `ui/VoletUnivers.tsx`, `config/sujets.config.ts` (`FAMILLES`) |
+| Consultation : un seul écran, sans étapes, densité intermédiaire | `src/App.tsx` |
 | Détail à la demande : « Afficher tout », volets repliables, tiroir d'outils | `stats/Classement.tsx`, `stats/TableauDetail.tsx`, `assistant/Bandeau.tsx`, `ui/TiroirOutils.tsx` |
 | Un contexte unique, partagé par la carte, les statistiques et les outils | `etat/store.ts` |
 | Toute vue se rouvre à l'identique par son lien | `etat/url.ts` |
@@ -54,6 +55,9 @@ interface Contexte {
   couches: CoucheId[];     // couches cochées
 }
 ```
+
+L'accueil n'a pas de contexte : son URL n'a pas de fragment. Tout fragment valide ouvre la
+consultation.
 
 Sérialisation : `#theme=vacance&agence=AG01&secteur=AG01-O&commune=35238&res=R1003&carte=60`.
 Les valeurs inconnues du référentiel sont ignorées à la lecture (lien ancien ou modifié).

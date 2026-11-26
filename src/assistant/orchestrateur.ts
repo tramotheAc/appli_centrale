@@ -10,6 +10,7 @@ import { useStore } from '../etat/store';
 export async function poser(question: string) {
   const st = useStore.getState;
   const { assistant, rapport } = svc();
+  if (st().page === 'accueil') useStore.setState({ page: 'consultation', animer: true });
   st().setNotice({ type: 'reflexion', texte: 'Recherche dans le catalogue des rapports et les modèles de données, avec vos droits…' });
   try {
     const intention = await assistant.comprendre(question, st().ctx);

@@ -19,7 +19,8 @@ export function Palette() {
   useEffect(() => { if (ouvert) { setQ(''); setI(0); setTimeout(() => champ.current?.focus(), 0); } }, [ouvert]);
 
   const toutes = useMemo<Commande[]>(() => [
-    ...SUJETS.map((s) => ({ id: 's' + s.id, groupe: 'Sujet', libelle: s.libelle, faire: () => st().setSujet(s.id) })),
+    { id: 'accueil', groupe: 'Accueil', libelle: 'Tous les univers', faire: () => st().allerAccueil() },
+    ...SUJETS.map((s) => ({ id: 's' + s.id, groupe: 'Univers', libelle: s.libelle, detail: s.description, faire: () => st().ouvrirUnivers(s.id) })),
     { id: 'p-mine', groupe: 'Périmètre', libelle: 'Mon secteur', faire: () => st().choisirPerimetre('mine') },
     { id: 'p-ag', groupe: 'Périmètre', libelle: 'Mon agence', faire: () => st().choisirPerimetre('agenceMine') },
     { id: 'p-all', groupe: 'Périmètre', libelle: 'Tout le patrimoine', faire: () => st().choisirPerimetre('all') },
@@ -34,7 +35,11 @@ export function Palette() {
   const liste: Commande[] = t.length > 3 ? [...res, { id: 'ask', groupe: 'Assistant', libelle: `Demander : « ${q.trim()} »`, faire: () => { window.dispatchEvent(new CustomEvent('bento:question', { detail: q.trim() })); void poser(q.trim()); } }] : res;
 
   if (!ouvert) return null;
-  const executer = (c: Commande) => { c.faire(); st().ouvrirPalette(false); };
+  const executer = (c: Commande) => {
+    if (st().page === 'accueil' && c.id !== 'accueil') useStore.setState({ page: 'consultation' });
+    c.faire();
+    st().ouvrirPalette(false);
+  };
   return (
     <div className="fond-palette" onClick={() => st().ouvrirPalette(false)}>
       <div className="palette" role="dialog" aria-modal="true" aria-label="Palette de commandes" onClick={(e) => e.stopPropagation()}>

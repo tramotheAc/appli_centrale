@@ -174,20 +174,22 @@ export function Carte() {
   return (
     <section className="volet volet-carte" aria-label="Carte" ref={zone} onClick={surClic} style={{ flexBasis: `calc((100% - 12px) * ${ctx.carte / 100})` }}>
       <div className="cadre-carte"><div ref={el} className="toile-carte" /></div>
-      <div className="flottant barre-carte" role="toolbar" aria-label="Outils de la carte">
-        <Recherche moteur={moteur} />
-        <div className="groupe-outils" role="group" aria-label="Outil actif">
-          {OUTILS.map((o) => (
-            <button key={o.id} type="button" aria-pressed={outil === o.id} title={o.aide} onClick={() => setOutil(o.id)}>
-              <Icone nom={o.icone} taille={14} /><span className="lib">{o.libelle}</span>
-            </button>
-          ))}
+      <div className="pile-carte">
+        <div className="flottant barre-carte" role="toolbar" aria-label="Outils de la carte">
+          <Recherche moteur={moteur} />
+          <div className="groupe-outils" role="group" aria-label="Outil actif">
+            {OUTILS.map((o) => (
+              <button key={o.id} type="button" aria-pressed={outil === o.id} title={o.aide} onClick={() => setOutil(o.id)}>
+                <Icone nom={o.icone} taille={14} /><span className="lib">{o.libelle}</span>
+              </button>
+            ))}
+          </div>
+          <button type="button" className="bouton-couches" aria-expanded={couchesOuvert} aria-controls="panneau-couches" onClick={() => setCouchesOuvert(!couchesOuvert)}>
+            <Icone nom="couches" taille={14} />Couches
+          </button>
         </div>
-        <button type="button" className="bouton-couches" aria-expanded={couchesOuvert} aria-controls="panneau-couches" onClick={() => setCouchesOuvert(!couchesOuvert)}>
-          <Icone nom="couches" taille={14} />Couches
-        </button>
+        {couchesOuvert && <PanneauCouches contours={etatContours} fondKo={fondKo} />}
       </div>
-      {couchesOuvert && <PanneauCouches contours={etatContours} fondKo={fondKo} />}
       <Legende indicateur={indicateur} contours={etatContours === 'ok'} />
       {(coord || mesure) && (
         <div className="flottant coordonnees" aria-live="polite">

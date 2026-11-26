@@ -56,6 +56,8 @@ docker run -p 8080:8080 bento-consultation
 
 ## Prise en main
 
+- **L'accueil** présente les univers métier par famille : gestion locative (vacance, impayés, demande et attributions), patrimoine et développement (DPE, investissement), pilotage financier (budget). Chaque carte affiche l'indicateur clé certifié du sujet et ouvre la consultation sur son périmètre par défaut. « Reprendre » rouvre la dernière vue.
+- Dans la consultation, le bouton **Univers** (à gauche de la ligne de contexte) ouvre le volet pour changer de sujet : le périmètre et la sélection sont conservés. La marque **Bento** ramène à l'accueil.
 - **Ctrl+K** ouvre la palette de commandes (sujet, périmètre, commune, résidence, question) ; **/** place le curseur dans la barre de question.
 - Le **curseur** entre la carte et les statistiques se déplace à la souris ou au clavier (flèches, Maj pour un grand pas, Début et Fin). Il s'aimante aux extrêmes. La répartition est mémorisée par sujet ; double-clic ou « Revenir à la suggestion » pour l'annuler.
 - Cliquer une barre ou une ligne des statistiques sélectionne l'objet sur la carte ; cliquer un objet de la carte filtre les statistiques. Le survol est synchronisé dans les deux sens.

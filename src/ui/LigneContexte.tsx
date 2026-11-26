@@ -1,11 +1,11 @@
 /**
- * Ligne de contexte, sur une seule ligne : sujets, « sur [périmètre] », pastilles de sélection
+ * Ligne de contexte, sur une seule ligne : univers (ouvre le volet), « sur [périmètre] », pastilles de sélection
  * (orange, effaçables), puis à droite l'affichage, le partage et les outils.
  */
 import { useEffect, useState } from 'react';
 import { svc } from '../adaptateurs';
 import { appConfig } from '../config/app.config';
-import { SUJETS, sujet } from '../config/sujets.config';
+import { famille, sujet } from '../config/sujets.config';
 import { filtreActif } from '../domaine/perimetre';
 import { useStore } from '../etat/store';
 import { versUrl } from '../etat/url';
@@ -36,11 +36,13 @@ export function LigneContexte() {
 
   return (
     <div className="ligne-contexte">
-      <nav className="sujets" aria-label="Sujets">
-        {SUJETS.map((s) => (
-          <button key={s.id} type="button" className="sujet" aria-pressed={s.id === ctx.sujet} title={s.libelle} onClick={() => st().setSujet(s.id)}>{s.onglet}</button>
-        ))}
-      </nav>
+      <button type="button" id="bouton-univers" className="bouton-univers" aria-haspopup="dialog" aria-expanded={useStore.getState().volet}
+        onClick={() => st().ouvrirVolet(true)} title="Changer d’univers">
+        <span className="icone-univers"><Icone nom={S.icone} taille={16} /></span>
+        <span className="famille-courante">{famille(S.famille).libelle}</span>
+        <b>{S.libelle}</b>
+        <Icone nom="fleche" taille={12} />
+      </button>
       <span className="mot-sur">sur</span>
       <SelecteurPerimetre />
       {ctx.selection?.length ? (

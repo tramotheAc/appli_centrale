@@ -21,11 +21,11 @@ export function EnTete() {
 
   return (
     <header className="entete-appli">
-      <div className="marque-appli">
+      <button type="button" className="marque-appli" onClick={() => useStore.getState().allerAccueil()} title="Accueil : tous les univers">
         <span className="pastille" aria-hidden="true">B</span>
-        <div><b>{appConfig.appName}</b><span>{appConfig.sousTitre}</span></div>
+        <span className="nom-appli"><b>{appConfig.appName}</b><span>{appConfig.sousTitre}</span></span>
         {svc().demo && <span className="demo" title="Démonstration : toutes les données sont fictives">données fictives</span>}
-      </div>
+      </button>
       <form className="question" role="search" autoComplete="off" onSubmit={(e) => { e.preventDefault(); if (q.trim() && !occupe) void poser(q.trim()); }}>
         <span className="etincelle" aria-hidden="true"><Icone nom="etincelle" taille={17} plein /></span>
         <label className="sr" htmlFor="question">Votre question</label>

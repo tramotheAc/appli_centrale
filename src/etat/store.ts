@@ -20,7 +20,13 @@ export type Notice =
   | { type: 'manque'; question: string; perimetre: string; besoin?: BesoinNonCouvert }
   | { type: 'info'; texte: string };
 
+export type Page = 'accueil' | 'consultation';
+
 interface Etat {
+  /** Page d'accueil (univers par famille) ou écran de consultation. */
+  page: Page;
+  /** Volet latéral de changement d'univers. */
+  volet: boolean;
   ref: Referentiel;
   moi: Utilisateur;
   ctx: Contexte;
@@ -36,6 +42,10 @@ interface Etat {
   toast?: { texte: string; code?: string; n: number };
 
   initialiser(ref: Referentiel, moi: Utilisateur, depuisUrl: Partial<Contexte> | null): void;
+  /** Ouvre un univers depuis l'accueil ou le volet, avec son périmètre par défaut. */
+  ouvrirUnivers(id: SujetId): void;
+  allerAccueil(): void;
+  ouvrirVolet(v: boolean): void;
   setSujet(id: SujetId, carte?: number): void;
   choisirPerimetre(type: 'mine' | 'agenceMine' | 'all'): void;
   setPerimetre(p: Perimetre): void;
@@ -60,6 +70,8 @@ const VIDE: Contexte = { sujet: 'vacance', perimetre: {}, carte: 60, fond: 'plan
 const sansSelection = (ctx: Contexte): Contexte => ({ ...ctx, commune: undefined, residence: undefined, selection: undefined });
 
 export const useStore = create<Etat>((set, get) => ({
+  page: 'accueil',
+  volet: false,
   ref: undefined as unknown as Referentiel,
   moi: undefined as unknown as Utilisateur,
   ctx: VIDE,
@@ -75,11 +87,31 @@ export const useStore = create<Etat>((set, get) => ({
     const prefs = get().prefs;
     if (url) {
       const s = sujetDef(url.sujet!);
-      set({ ref, moi, ctx: { ...VIDE, ...url, carte: url.carte ?? prefs[s.id] ?? s.carte } as Contexte, notice: null });
+      set({ ref, moi, page: 'consultation', volet: false, ctx: { ...VIDE, ...url, carte: url.carte ?? prefs[s.id] ?? s.carte } as Contexte, notice: null });
     } else {
+      // Sans contexte dans l'URL : la page d'accueil des univers.
       const s = sujetDef('vacance');
-      set({ ref, moi, ctx: { ...VIDE, sujet: s.id, perimetre: perimetreDe('mine', moi), carte: prefs[s.id] ?? s.carte }, notice: { type: 'accueil' } });
+      set({ ref, moi, page: 'accueil', volet: false, ctx: { ...VIDE, sujet: s.id, perimetre: perimetreDe('mine', moi), carte: prefs[s.id] ?? s.carte }, notice: null });
     }
+  },
+
+  ouvrirUnivers(id) {
+    const s = sujetDef(id), { ctx, prefs, moi, page } = get();
+    // Depuis l'accueil, on part du périmètre par défaut du sujet ; depuis le volet, on garde le contexte.
+    const perimetre = page === 'accueil' ? perimetreDe(s.perimetreDefaut, moi) : ctx.perimetre;
+    const base = page === 'accueil' ? { ...ctx, commune: undefined, residence: undefined, selection: undefined } : ctx;
+    set({
+      page: 'consultation', volet: false, animer: true, notice: page === 'accueil' ? null : get().notice,
+      ctx: { ...base, sujet: id, perimetre, residence: s.niveau === 'res' ? base.residence : undefined, carte: prefs[id] ?? s.carte },
+    });
+  },
+
+  allerAccueil() {
+    set({ page: 'accueil', volet: false, tiroir: false, notice: null });
+  },
+
+  ouvrirVolet(v) {
+    set({ volet: v });
   },
 
   setSujet(id, carte) {

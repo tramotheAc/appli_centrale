@@ -23,6 +23,7 @@ const fichiers = [
   ['socle.css', 'charte-socle.css'],
   ['composants.css', 'charte-composants.css'],
   ['bouton-theme.css', 'charte-bouton-theme.css'],
+  ['motif-rail.css', 'charte-motif-rail.css'],
 ];
 for (const [src, dst] of fichiers) {
   const contenu = readFileSync(join(charte, src), 'utf8');
